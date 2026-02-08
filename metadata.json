@@ -1,0 +1,7 @@
+{
+  "name": "EduNexus ERP - Advanced College Management System",
+  "description": "A high-fidelity College ERP system featuring role-based access for Students, Faculty, and Admins. Includes modules for Attendance tracking, Result management, Fee tracking, and an AI-powered Notice Board.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
