@@ -1,0 +1,42 @@
+type User @table {
+  username: String!
+  passwordHash: String!
+  role: String!
+  displayName: String
+  email: String
+}
+
+type Student @table {
+  firstName: String!
+  lastName: String!
+  studentId: String!
+  enrollmentDate: Timestamp!
+  program: String!
+  dateOfBirth: Date
+  email: String
+  phoneNumber: String
+  address: String
+}
+
+type Course @table {
+  courseCode: String!
+  courseName: String!
+  credits: Int!
+  description: String
+}
+
+type Enrollment @table(key: ["student", "course"]) {
+  student: Student!
+  course: Course!
+  enrollmentDate: Timestamp!
+  grade: String
+  completionDate: Timestamp
+}
+
+type Attendance @table(key: ["student", "course", "attendanceDate"]) {
+  student: Student!
+  course: Course!
+  attendanceDate: Date!
+  status: String!
+  notes: String
+}

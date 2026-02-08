@@ -1,0 +1,78 @@
+mutation CreateSeedData @transaction @auth(level: NO_ACCESS) {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      username: "demouser1",
+      email: "demouser1@example.com",
+      passwordHash: "hashed_password_1",
+      role: "student"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      username: "demouser2",
+      email: "demouser2@example.com",
+      passwordHash: "hashed_password_2",
+      role: "teacher"
+    }
+  ])
+  student_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440002",
+      studentId: "S12345",
+      firstName: "Alice",
+      lastName: "Smith",
+      email: "alice.smith@example.com",
+      program: "Computer Science",
+      enrollmentDate: "2024-01-15T00:00:00Z"
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440003",
+      studentId: "S67890",
+      firstName: "Bob",
+      lastName: "Johnson",
+      email: "bob.johnson@example.com",
+      program: "Engineering",
+      enrollmentDate: "2024-01-20T00:00:00Z"
+    }
+  ])
+  course_insertMany(data: [
+    {
+      id: "850e8400-e29b-41d4-a716-446655440004",
+      courseCode: "CS101",
+      courseName: "Introduction to Computer Science",
+      credits: 3
+    },
+    {
+      id: "950e8400-e29b-41d4-a716-446655440005",
+      courseCode: "ENG202",
+      courseName: "Advanced Engineering",
+      credits: 4
+    }
+  ])
+  enrollment_insertMany(data: [
+    {
+      studentId: "650e8400-e29b-41d4-a716-446655440002",
+      courseId: "850e8400-e29b-41d4-a716-446655440004",
+      enrollmentDate: "2024-02-01T00:00:00Z"
+    },
+    {
+      studentId: "750e8400-e29b-41d4-a716-446655440003",
+      courseId: "950e8400-e29b-41d4-a716-446655440005",
+      enrollmentDate: "2024-02-05T00:00:00Z"
+    }
+  ])
+  attendance_insertMany(data: [
+    {
+      studentId: "650e8400-e29b-41d4-a716-446655440002",
+      courseId: "850e8400-e29b-41d4-a716-446655440004",
+      attendanceDate: "2024-03-01",
+      status: "Present"
+    },
+    {
+      studentId: "750e8400-e29b-41d4-a716-446655440003",
+      courseId: "950e8400-e29b-41d4-a716-446655440005",
+      attendanceDate: "2024-03-01",
+      status: "Absent"
+    }
+  ])
+}
